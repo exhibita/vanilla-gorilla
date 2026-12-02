@@ -122,6 +122,8 @@ Recommended order, so you can check the build after each step rather than debugg
 
 There's currently no mechanism to keep several themes side by side and pick one at build time (no `src/themes/<name>/` convention, no config key for it). If you want that, it's a real code change to `build.js`, not just an asset swap — you'd parameterize `SRC_DIR`/the templates-and-skeletons lookup paths (`build.js:13`, `266`, `374`, `766`) behind a `config.json` key or `--theme` CLI flag. Worth calling out explicitly if you're mentioning this to contributors: today, "changing the theme" means editing the one active `src/` tree in place, not selecting between packages.
 
+Ready-made themes are in [vanilla-gorilla-themes](https://github.com/exhibita/vanilla-gorilla-themes). They do not change this. A theme is a set of files for `src/`. `npx create-vanilla-gorilla SITENAME --theme <name>` copies one theme into `src/` when it makes the site. After that, the theme is the one active `src/` tree, and you change it in place. Each theme keeps the selector contract above.
+
 ## 3. Converting an existing HTML website into Vanilla Gorilla
 
 The general approach: pull the repeated chrome (nav, head boilerplate, footer) out into `templates/header.html`/`footer.html`, decide per content-type whether pages will be static HTML or Markdown-authored, and adjust every link to be `./`-relative.

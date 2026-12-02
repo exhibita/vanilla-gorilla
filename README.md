@@ -5,6 +5,35 @@ Vanilla Gorilla is a minimalist, lightning-fast static site compiler built on pu
 The repository is pre-optimized for **agentic workflows**—it includes native `.agents` instructions and skills so your AI assistant can construct pages, write blog posts, and manage style guides on your command.
 
 ---
+## The Vanilla Gorilla Toolkit
+
+Vanilla Gorilla is a set of four tools. Only the template is necessary. The other three tools help you start a site, give it a design, and change its content.
+
+| Tool | What it does | Use it when |
+|---|---|---|
+| [create-vanilla-gorilla](https://github.com/exhibita/create-vanilla-gorilla) | A command (`npx create-vanilla-gorilla SITENAME`) that makes a new site from this template. It asks for the site address, title, description and theme. | You start a new site. You use it one time for each site. |
+| [vanilla-gorilla-themes](https://github.com/exhibita/vanilla-gorilla-themes) | Twelve ready-made designs for blogs and salons. | You do not want to make your own design. Select a theme when you create the site. |
+| [vanilla-gorilla](https://github.com/exhibita/vanilla-gorilla) (this template) | The static site compiler, the page skeletons, the documents and the AI agent skills. | You make your own design, work with an AI agent, or upgrade an older site. |
+| [Gorilla To Go](https://gorillatogo.app) | A phone app that adds and edits blog posts, pages, galleries, links pages and images on your site. | You want to change the content of your site without a computer, a terminal or an AI agent. |
+
+A typical path:
+
+1. Run `npx create-vanilla-gorilla SITENAME`. Select a theme, or keep the default design.
+2. Push the site to a GitHub repository.
+3. Set up a deploy workflow. See [Deploying your Website to Hosting](./docs/EASYSTART.md#deploying-your-website-to-hosting).
+4. Change the site with an AI agent or an editor on your computer, or with Gorilla To Go on your phone.
+
+Gorilla To Go changes content only. It does not change the design. It needs your site in a GitHub repository with a GitHub Actions deploy workflow. See [Managing your site from your phone](./docs/EASYSTART.md#managing-your-site-from-your-phone-with-gorilla-to-go).
+
+### Template version
+
+This is template version 4 (`"vanillaGorilla": { "templateVersion": 4 }` in `package.json`). The themes and Gorilla To Go read this number:
+
+- The themes need version 3 or newer. The blog post pictures and badges in the themes need version 4.
+- Gorilla To Go needs version 2 or newer. Links pages need version 3. Blog post pictures and badges need version 4.
+
+To upgrade an older site, see [docs/UPGRADE-v4.md](docs/UPGRADE-v4.md) (blog post image and badge), [docs/UPGRADE-v3.md](docs/UPGRADE-v3.md) (links pages) and [docs/UPGRADE-v2.md](docs/UPGRADE-v2.md) (drafts and galleries).
+
 ## Demo Site
 The official demo is located at <a href="https://vg.exhibita.com" target="_blank">https://vg.exhibita.com</a>.
 Other sites include:
@@ -111,7 +140,36 @@ To scaffold a new page or blog post with appropriate relative path nesting:
 
 ## 🎨 Design and Layout Features
 
-### Harmonious Earthy Design
+### Ready-Made Themes
+If you do not want to make your own design, use a theme from [vanilla-gorilla-themes](https://github.com/exhibita/vanilla-gorilla-themes). The `previews` folder of that repository has a picture of the home page of each theme. A blog theme is for articles. A salon theme is for a small business and adds services, booking and shop pages.
+
+| Theme | Type | Look |
+|---|---|---|
+| `broadsheet` | Blog | Newspaper editorial: column rules and one press-red accent |
+| `margin` | Blog | A quiet essay column with the dates in the left margin |
+| `night-shift` | Blog | A dark developer blog with a sidebar and prominent code |
+| `field-notes` | Blog | A travel and nature journal with taped photographs |
+| `zine` | Blog | Loud and photocopied: thick outlines and hard shadows |
+| `atelier` | Blog | A high-contrast magazine with very large italics |
+| `maison` | Salon | Monochrome luxury with a brass accent |
+| `lived-in` | Salon | Boho sand and terracotta with arched photographs |
+| `barber-blade` | Salon | A classic barbershop in bottle green, cream and brass |
+| `bloom` | Salon | A friendly salon in pastel colors |
+| `chroma` | Salon | A dark color-specialist studio with a bright gradient |
+| `still` | Salon | Scandinavian calm: pale stone, sage and oak |
+
+To use a theme, give its name when you create the site:
+```bash
+npx create-vanilla-gorilla SITENAME --theme maison
+```
+Without `--theme`, the command lists the themes and asks you to select one. Press Enter to keep the default design below.
+
+*   A theme replaces the sample pages, templates, skeletons, stylesheet and pictures in `src/`. A theme never changes `build.js`.
+*   The site name, text and pictures of a theme are demo values. Replace them before your first deploy.
+*   The themes need template version 3 or newer. Their blog post pictures and badges need version 4.
+*   Select a theme when you create the site. A theme deletes the sample folders in `src/` (`blog`, `gallery`, `links`, `templates`, `skeletons` and others), so do not install one on a site that already has your own pages.
+
+### Harmonious Earthy Design (the default theme)
 The stylesheet `src/css/style.css` provides a simple, light-background organic style built using CSS variables:
 *   **Linen background** (`#f8f6f2`) for comfortable reading.
 *   **Bark Charcoal** (`#2b2927`) for deep semantic text contrast.
@@ -120,8 +178,6 @@ The stylesheet `src/css/style.css` provides a simple, light-background organic s
 
 ### CSS-Only Lightshow Lightbox
 The gallery skeleton (`src/skeletons/gallery-skeleton.html`) features a pure-CSS interactive Lightshow lightbox. List the images in the `images:` front matter of a gallery page, and `build.js` generates the grid and the lightbox. By targeting elements via the CSS `:target` selector, clicking an image triggers a modal overlay without using a single line of client-side JavaScript. This preserves lightning-fast load times.
-
-This is template version 3 (`"vanillaGorilla": { "templateVersion": 3 }` in `package.json`). To upgrade an older site, see [docs/UPGRADE-v3.md](docs/UPGRADE-v3.md) (links pages) and [docs/UPGRADE-v2.md](docs/UPGRADE-v2.md) (drafts and galleries).
 
 ### Building Your Own Theme
 Want to replace the default look, or port an existing website into Vanilla Gorilla? See [docs/THEMING.md](docs/THEMING.md) for a full guide to the template/skeleton system and a step-by-step conversion walkthrough. We have included a SKILL called design-apply that you can reference directly or by inference to allow the agent(s) to accomplish this task for you.
@@ -139,7 +195,7 @@ If you are using an agentic IDE (like Antigravity IDE), the AI assistant is conf
 
 ## 📄 License
 
-This project is licensed under the GNU Affero General Public License v3 (AGPLv3). See the [LICENSE](file:///./vanilla-gorilla/LICENSE) file for more details.
+This project is licensed under the GNU Affero General Public License v3 (AGPLv3). See the [LICENSE](./LICENSE) file for more details.
 
 ## Got Crabs?
 
