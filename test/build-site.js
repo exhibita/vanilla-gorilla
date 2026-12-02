@@ -9,7 +9,8 @@ const BUILD_JS = path.join(ROOT, 'build.js');
 
 // Build a throwaway site in a temp directory and return helpers to inspect it.
 // pages maps a path relative to src/ to the file content.
-// fullSrc copies the whole template src/; otherwise only templates/ and skeletons/ are copied.
+// fullSrc copies the whole template src/; otherwise only templates/, skeletons/ and includes/ (if it exists) are copied.
+// A site's skeletons can include files from includes/, so the build needs them.
 // config is written to config.json in the site root. env adds to the build's environment variables.
 export function buildSite(pages = {}, { fullSrc = false, config, env = {} } = {}) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vg-test-'));
@@ -21,6 +22,9 @@ export function buildSite(pages = {}, { fullSrc = false, config, env = {} } = {}
     } else {
         copy('templates');
         copy('skeletons');
+        if (fs.existsSync(path.join(ROOT, 'src', 'includes'))) {
+            copy('includes');
+        }
     }
 
     for (const [relativePath, content] of Object.entries(pages)) {

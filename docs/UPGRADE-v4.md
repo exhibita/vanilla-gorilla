@@ -12,6 +12,7 @@ A site on version 1 or 2 must also do the steps in [UPGRADE-v2.md](./UPGRADE-v2.
 | `src/css/style.css` | Add the "Post image and badge" block. See "Add the CSS" below. |
 | `package.json` | Change `templateVersion` to `4`. See step 4. |
 | `test/post-image.test.js` | Optional. Copy the file to test the feature with `npm test`. |
+| `test/build-site.js` | Replace the file if you copy `test/post-image.test.js`. The test uses the `config` option of the new file. The new file also copies `src/includes/` into the test site, so a skeleton that includes a file from `src/includes/` builds without a warning. |
 
 Existing pages do not change. A post with no `image` and no `badge` builds the same as before.
 
