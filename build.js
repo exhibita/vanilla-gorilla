@@ -52,6 +52,14 @@ const blogPosts = new Map();
 // Registry of gallery metadata collected during compilation, keyed by slug.
 const galleries = new Map();
 
+// Folders in src/ that hold build input, not pages: templates, skeletons and include fragments.
+// The build does not publish them. Only the top-level folder counts: src/blog/includes/ is published.
+const UNPUBLISHED_DIRS = new Set(['templates', 'skeletons', 'includes']);
+
+function isUnpublished(relativePath) {
+    return UNPUBLISHED_DIRS.has(relativePath.split(/[\\/]/)[0]);
+}
+
 // Compiled pages (paths relative to dist, with "/") that the sitemap leaves out.
 const sitemapExcluded = new Set();
 
@@ -244,11 +252,7 @@ async function compileHtmlFile(filePath) {
     const relativePath = path.relative(SRC_DIR, filePath);
     const destPath = path.join(DIST_DIR, relativePath);
 
-    // Skip templates and skeletons
-    const parts = relativePath.split(/[\\/]/);
-    if (parts[0] === 'templates' || parts[0] === 'skeletons') {
-        return;
-    }
+    if (isUnpublished(relativePath)) return;
 
     console.log(`Compiling HTML: ${relativePath}`);
 
@@ -281,11 +285,7 @@ async function compileHtmlFile(filePath) {
 async function compileMarkdownFile(filePath) {
     const relativePath = path.relative(SRC_DIR, filePath);
 
-    // Skip templates and skeletons
-    const parts = relativePath.split(/[\\/]/);
-    if (parts[0] === 'templates' || parts[0] === 'skeletons') {
-        return;
-    }
+    if (isUnpublished(relativePath)) return;
 
     const htmlRelativePath = relativePath.replace(/\.md$/, '.html');
     const destPath = path.join(DIST_DIR, htmlRelativePath);
@@ -410,11 +410,7 @@ async function copyAsset(filePath) {
     const relativePath = path.relative(SRC_DIR, filePath);
     const destPath = path.join(DIST_DIR, relativePath);
 
-    // Skip templates and skeletons
-    const parts = relativePath.split(/[\\/]/);
-    if (parts[0] === 'templates' || parts[0] === 'skeletons') {
-        return;
-    }
+    if (isUnpublished(relativePath)) return;
 
     try {
         if (existsSync(filePath)) {
@@ -951,12 +947,12 @@ async function main() {
             const relativePath = path.relative(SRC_DIR, filePath);
             const parts = relativePath.split(/[\\/]/);
 
-            if (parts[0] === 'templates' || parts[0] === 'skeletons') {
+            if (isUnpublished(relativePath)) {
                 // Ignore the auto-generated recent posts include file to prevent an infinite loop
                 if (parts[0] === 'templates' && parts[1] === 'recent-posts.html') {
                     return;
                 }
-                const itemType = parts[0] === 'skeletons' ? 'Skeleton' : 'Template';
+                const itemType = { templates: 'Template', skeletons: 'Skeleton', includes: 'Include' }[parts[0]];
                 console.log(`\n${itemType} changed (${relativePath}). Rebuilding all files...`);
                 try {
                     await buildAll();

@@ -122,6 +122,7 @@ To scaffold a new page or blog post with appropriate relative path nesting:
 │   ├── css/                    # Custom styling stylesheets (style.css minifies to style.min.css)
 │   ├── skeletons/              # Page layouts (blog, gallery) used during scaffolding
 │   ├── templates/              # Reusable template components (header.html, footer.html)
+│   ├── includes/               # Optional HTML fragments for SSI includes (not published)
 │   ├── blog/                   # Blog articles and generated blog listing
 │   ├── gallery/                # Image gallery with built-in Lightshow Lightbox
 │   ├── links/                  # Sample links page (skeleton: links)

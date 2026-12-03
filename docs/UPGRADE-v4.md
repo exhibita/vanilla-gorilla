@@ -72,3 +72,16 @@ For the same post, the item in `templates/recent-posts.html` gets the image, the
 ## A site that already has its own image cards
 
 A site with a changed `build.js` that generates `blog-card` markup must change its CSS selectors to the selectors above before it replaces `build.js`.
+
+## Fixes after release
+
+### The build does not publish `src/includes/`
+
+The first version 4 `build.js` published the files in `src/includes/` as pages. It copied them to `dist/includes/` and listed them in `sitemap.xml`. Search engines can index these fragments as thin pages. The current `build.js` does not publish `src/includes/`. Include directives such as `<!--#include file="includes/sponsor.html" -->` work as before. The template version stays 4.
+
+A site that loads a file from `/includes/` in the browser, or that has a page in `src/includes/`, loses that output. Move the file to a different folder before you replace `build.js`.
+
+1. Copy `build.js` from the template into the site. If the site has its own changes in `build.js`, do not replace the file: add the `UNPUBLISHED_DIRS` constant and the `isUnpublished` function, and use `isUnpublished` in place of each check for `templates` and `skeletons`.
+2. Optional: copy `test/includes.test.js` to test the fix with `npm test`.
+3. Run `npm run build`.
+4. Make sure that `dist/includes/` does not exist.
